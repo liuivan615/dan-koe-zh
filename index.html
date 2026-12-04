@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>如何在一天之内彻底改变你的人生</title>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('dk-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t);var f=localStorage.getItem('dk-fs');if(f)d.style.setProperty('--fs',f+'px')}catch(e){}})();
+</script>
+<style>
+/*
+  VOICE   : 像苹果的产品页：克制、干净，靠字和节奏说话，不靠装饰。
+  IDEA    : 先在全黑里只放一句标题；往下滚，标题缩小、模糊、退场，一句话随滚动一个字一个字亮起来。
+  PICTURE : 没有插画。画面就是大字、留白、浅灰圆角卡片。唯一的颜色是标题里“一天之内”的一道渐变。
+  COLOUR  : 黑 #000、白 #fff、苹果墨色 #1d1d1f、次要灰 #6e6e73、卡片灰 #f5f5f7、链接蓝 #0071e3。
+  TYPE    : 系统字体（iPhone 上是苹方），标题 700、字距略收紧；正文 17px、行高 1.8。
+  LAYOUT  : 手机优先，单栏 680px；顶部一条毛玻璃细栏，往下滑自动收起，往上滑出现。
+  MOTION  : 首屏随滚动缩放淡出；引文和开场那句话随滚动逐字点亮；所有内容进入屏幕时从模糊、下沉到清晰、归位，
+            缓动用苹果常用的 (0.16, 1, 0.3, 1)。系统开了“减少动态效果”时全部关闭，直接显示。
+*/
+:root{
+  color-scheme: light dark;
+  --fs: 17px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --bg: light-dark(#ffffff, #000000);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#6e6e73, #86868b);
+  --tile: light-dark(#f5f5f7, #1c1c1e);
+  --line: light-dark(#d2d2d7, #2c2c2e);
+  --blue: light-dark(#0071e3, #2997ff);
+  --dim: light-dark(#c7c7cc, #3a3a3c);
+  --bar: light-dark(rgba(255,255,255,.72), rgba(22,22,23,.72));
+}
+:root[data-theme="light"]{ color-scheme:light; --bg:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --tile:#f5f5f7; --line:#d2d2d7; --blue:#0071e3; --dim:#c7c7cc; --bar:rgba(255,255,255,.72); }
+:root[data-theme="dark"]{ color-scheme:dark; --bg:#000000; --ink:#f5f5f7; --muted:#86868b; --tile:#1c1c1e; --line:#2c2c2e; --blue:#2997ff; --dim:#3a3a3c; --bar:rgba(22,22,23,.72); }
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size:var(--fs); line-height:1.8; letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+a{ color:inherit; }
+:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:6px; }
+
+/* ---------- intro: pinned black stage ---------- */
+.intro{ position:relative; height:300vh; background:#000; color:#f5f5f7; }
+.pin{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.aura{ position:absolute; left:50%; top:46%; width:120vmax; height:120vmax; margin:-60vmax 0 0 -60vmax; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(94,92,230,.22), rgba(191,90,242,.08) 45%, rgba(0,0,0,0) 70%); }
+.stage{ position:relative; width:100%; max-width:980px; padding:0 26px; }
+.hero-t{ will-change:transform,opacity,filter; transform-origin:50% 50%; }
+.kicker{ font-size:15px; font-weight:600; color:#86868b; margin:0 0 14px; letter-spacing:.02em; }
+.hero-t h1{ margin:0; font-weight:700; font-size:clamp(46px, 13.2vw, 104px); line-height:1.08; letter-spacing:-.03em; }
+.grad{ background:linear-gradient(90deg, #ff9f0a 0%, #ff375f 50%, #bf5af2 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.state{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); padding:0 26px; max-width:980px; margin:0 auto;
+  font-size:clamp(28px, 7.6vw, 56px); font-weight:700; line-height:1.3; letter-spacing:-.02em; opacity:0; will-change:opacity,transform; }
+.state .c{ color:#3a3a3c; transition:color .35s ease; }
+.state .c.on{ color:#f5f5f7; }
+.state .c.hot.on{ color:#ff9f0a; }
+.cue{ position:absolute; left:0; right:0; bottom:max(28px, env(safe-area-inset-bottom)); text-align:center; font-size:13px; font-weight:600; color:#86868b; }
+.cue i{ display:block; margin:10px auto 0; width:22px; height:34px; border:1.5px solid #6e6e73; border-radius:12px; position:relative; }
+.cue i::after{ content:""; position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:#f5f5f7; animation:wheel 1.8s var(--ease) infinite; }
+@keyframes wheel{ 0%{ transform:translateY(0); opacity:1; } 70%{ transform:translateY(10px); opacity:0; } 100%{ opacity:0; } }
+.js .hero-t .kicker, .js .hero-t h1{ animation:enter 1.6s var(--ease) both; }
+.js .hero-t h1{ animation-delay:.15s; }
+@keyframes enter{ from{ opacity:0; transform:translateY(24px); filter:blur(14px); } to{ opacity:1; transform:none; filter:none; } }
+
+/* ---------- top bar ---------- */
+#bar{ position:fixed; top:0; left:0; right:0; height:2px; z-index:70; transform-origin:0 50%; transform:scaleX(0); background:var(--blue); }
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:60; transform:translateY(-100%); transition:transform .6s var(--ease);
+  background:var(--bar); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.nav.show{ transform:none; }
+.nav.show.tuck{ transform:translateY(-100%); }
+.nav-in{ max-width:980px; margin:0 auto; height:48px; padding:0 18px 0 22px; display:flex; align-items:center; gap:12px; }
+.nav-t{ flex:1; min-width:0; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nav-t span{ color:var(--muted); font-weight:500; margin-right:8px; }
+.nav button{ font:inherit; font-size:14px; font-weight:500; color:var(--blue); background:transparent; border:0; padding:8px 4px; cursor:pointer; }
+.sheet{
+  position:fixed; top:48px; left:0; right:0; z-index:59; max-height:calc(100svh - 48px); overflow:auto;
+  background:var(--bar); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .4s var(--ease), transform .4s var(--ease);
+}
+.sheet.open{ opacity:1; transform:none; pointer-events:auto; }
+.sheet ol{ list-style:none; margin:0 auto; padding:6px 10px 4px; max-width:980px; }
+.sheet a{ display:flex; gap:14px; padding:12px; border-radius:12px; text-decoration:none; font-size:16px; font-weight:500; }
+.sheet a span{ color:var(--muted); font-variant-numeric:tabular-nums; width:1.6em; flex:0 0 auto; }
+.sheet a.on{ color:var(--blue); }
+.sheet a.on span{ color:var(--blue); }
+.prefs{ max-width:980px; margin:0 auto; padding:8px 22px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-top:.5px solid var(--line); }
+.prefs .lab{ font-size:13px; color:var(--muted); margin-right:2px; }
+.prefs button{ font:inherit; font-size:14px; font-weight:500; height:36px; min-width:44px; padding:0 14px; border-radius:999px; border:0; background:var(--tile); color:var(--ink); cursor:pointer; }
+.prefs .gap{ flex:1; }
+
+/* ---------- contents ---------- */
+.contents{ max-width:680px; margin:0 auto; padding:110px 22px 30px; }
+.contents h2{ font-size:clamp(34px, 9vw, 56px); font-weight:700; letter-spacing:-.025em; line-height:1.12; margin:0 0 10px; }
+.contents .sub{ color:var(--muted); font-size:19px; font-weight:500; line-height:1.5; margin:0 0 34px; }
+.contents ol{ list-style:none; padding:0; margin:0; }
+.contents a{ display:grid; grid-template-columns:2.4em 1fr auto; align-items:center; padding:16px 2px; text-decoration:none; border-top:.5px solid var(--line); }
+.contents li:last-child a{ border-bottom:.5px solid var(--line); }
+.contents .n{ color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.contents .t{ font-size:17px; font-weight:600; line-height:1.45; }
+.contents .ar{ color:var(--blue); font-size:20px; padding-left:10px; }
+.cta{ display:flex; gap:22px; margin-top:26px; font-size:17px; }
+.cta a{ color:var(--blue); text-decoration:none; }
+
+/* ---------- article ---------- */
+main{ max-width:680px; margin:0 auto; padding:10px 22px 40px; }
+main p{ margin:0 0 1.15em; }
+main strong{ font-weight:700; }
+main em{ font-style:normal; font-weight:600; color:var(--blue); }
+.nw{ white-space:nowrap; }
+
+.ch{ margin:120px 0 34px; scroll-margin-top:64px; }
+.eyebrow{ display:flex; justify-content:space-between; align-items:baseline; margin:0 0 12px !important; font-size:14px; font-weight:600; color:var(--blue); }
+.eyebrow span{ color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; }
+.ch h2{ margin:0; font-size:clamp(30px, 8.2vw, 48px); font-weight:700; letter-spacing:-.025em; line-height:1.2; }
+.ch h2 em{ color:inherit; background:linear-gradient(90deg, #ff9f0a, #ff375f 55%, #bf5af2); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+h3.part{ margin:56px 0 20px; padding:24px 22px; background:var(--tile); border-radius:22px; font-size:1.3em; font-weight:700; line-height:1.4; letter-spacing:-.01em; }
+h3.part .kick{ display:block; font-size:13px; font-weight:600; letter-spacing:.02em; margin-bottom:6px; }
+h3.dawn .kick{ color:#ff9f0a; } h3.noon .kick{ color:var(--blue); } h3.dusk .kick{ color:#bf5af2; }
+main h3:not(.part){ font-size:1.2em; font-weight:700; margin:2em 0 .7em; }
+
+blockquote{ margin:54px 0; padding:0; font-size:clamp(22px, 5.6vw, 28px); font-weight:700; line-height:1.5; letter-spacing:-.01em; }
+blockquote p{ margin:0 0 .4em; }
+blockquote .c{ color:var(--dim); transition:color .35s ease; }
+blockquote .c.on{ color:var(--ink); }
+blockquote cite{ display:block; margin-top:14px; font-style:normal; font-size:15px; font-weight:500; color:var(--muted); letter-spacing:0; }
+blockquote em{ color:inherit; }
+
+ol, ul{ margin:0 0 1.3em; padding-left:1.5em; }
+li{ margin:0 0 .5em; padding-left:.2em; }
+ol li::marker{ color:var(--muted); font-weight:600; font-variant-numeric:tabular-nums; }
+ul li::marker{ color:var(--muted); }
+hr.dots{ border:0; width:44px; height:1px; background:var(--line); margin:56px auto; }
+
+.fig{ margin:44px 0; padding:28px 18px 20px; background:var(--tile); border-radius:22px; text-align:center; }
+.fig svg{ width:100%; max-width:340px; height:auto; display:block; margin:0 auto; overflow:visible; }
+.fig figcaption{ font-size:13px; color:var(--muted); margin-top:12px; line-height:1.6; }
+svg.loop .lp{ fill:none; stroke:var(--blue); stroke-width:2.2; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; }
+svg.loop .ahp{ fill:var(--blue); }
+svg.loop .ln circle{ fill:var(--bg); stroke:var(--line); stroke-width:1.5; }
+svg.loop .ln.goal circle{ fill:var(--blue); stroke:var(--blue); }
+svg.loop text{ font-family:inherit; font-weight:600; font-size:16px; fill:var(--ink); }
+svg.loop .ln.goal text{ fill:#fff; }
+svg.loop .lc{ fill:var(--muted); font-size:14px; font-weight:500; letter-spacing:.2em; }
+
+.bento{ margin:44px 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.tile{ background:var(--tile); border-radius:22px; padding:20px 18px 18px; display:flex; flex-direction:column; gap:4px; min-height:136px; }
+.tile .g-k{ font-size:13px; font-weight:600; color:var(--muted); }
+.tile b{ font-size:26px; font-weight:700; letter-spacing:-.02em; line-height:1.2; margin-top:auto; }
+.tile .g-d{ font-size:13.5px; color:var(--muted); line-height:1.5; }
+.tile.t1 b{ background:linear-gradient(90deg,#ff9f0a,#ff375f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tile.t2 b{ color:#ff375f; } .tile.t3 b{ color:var(--blue); } .tile.t4 b{ color:#bf5af2; } .tile.t5 b{ color:#30d158; } .tile.t6 b{ color:var(--ink); }
+
+.sign{ text-align:right; font-weight:700; font-size:1.15em; margin-top:2em; }
+.end{ text-align:center; color:var(--muted); font-size:14px; font-weight:500; padding-top:40px; }
+
+/* ---------- reveal on scroll ---------- */
+.js .rv{ opacity:0; transform:translateY(44px); filter:blur(10px);
+  transition:opacity 1.3s var(--ease), transform 1.3s var(--ease), filter 1.3s var(--ease); }
+.js .rv.in{ opacity:1; transform:none; filter:none; }
+.js .ch.rv{ transform:translateY(60px) scale(.98); }
+.js .ch.rv.in{ transform:none; }
+.js .bento.rv{ opacity:1; transform:none; filter:none; }
+.js .bento.rv .tile{ opacity:0; transform:translateY(40px) scale(.94); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+.js .bento.rv.in .tile{ opacity:1; transform:none; }
+.js .fig.rv .lp{ stroke-dashoffset:1; transition:stroke-dashoffset .8s var(--ease); }
+.js .fig.rv.in .lp{ stroke-dashoffset:0; }
+.js .fig.rv .lp:nth-of-type(1){ transition-delay:.4s } .js .fig.rv .lp:nth-of-type(2){ transition-delay:.75s }
+.js .fig.rv .lp:nth-of-type(3){ transition-delay:1.1s } .js .fig.rv .lp:nth-of-type(4){ transition-delay:1.45s } .js .fig.rv .lp:nth-of-type(5){ transition-delay:1.8s }
+.js .fig.rv .ahp{ opacity:0; transition:opacity .5s 2.3s; } .js .fig.rv.in .ahp{ opacity:1; }
+.js main ol.rv, .js main ul.rv{ filter:none; }
+.js main ol.rv > li, .js main ul.rv > li{ opacity:0; transform:translateY(18px); transition:opacity 1s var(--ease), transform 1s var(--ease); }
+.js main ol.rv.in > li, .js main ul.rv.in > li{ opacity:1; transform:none; }
+.js blockquote.rv{ filter:none; }
+
+/* ---------- footer ---------- */
+footer{ background:var(--tile); margin-top:60px; }
+.foot-in{ max-width:680px; margin:0 auto; padding:26px 22px 60px; font-size:12.5px; line-height:1.8; color:var(--muted); }
+.foot-in a{ color:var(--blue); text-decoration:none; }
+
+.resume{
+  position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom)); z-index:80; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:6px; white-space:nowrap; font-size:14px; font-weight:500; color:#f5f5f7;
+  background:rgba(40,40,42,.78); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  padding:6px 6px 6px 18px; border-radius:999px; box-shadow:0 10px 40px rgba(0,0,0,.3);
+  transition:opacity .6s var(--ease), transform .6s var(--ease);
+}
+.resume.show{ opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+.resume button{ font:inherit; border:0; border-radius:999px; padding:7px 14px; cursor:pointer; }
+.resume .go{ background:#0071e3; color:#fff; font-weight:600; }
+.resume .x{ background:transparent; color:#86868b; padding:7px 10px; }
+
+@media (min-width:900px){
+  .bento{ grid-template-columns:1fr 1fr 1fr; }
+  .contents{ padding-top:160px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+  .intro{ height:auto; }
+  .pin{ position:relative; height:auto; min-height:100svh; flex-direction:column; gap:48px; padding:80px 0; }
+  .state{ position:relative; top:auto; transform:none; opacity:1; }
+  .state .c{ color:#f5f5f7; }
+  blockquote .c{ color:var(--ink); }
+  .cue{ display:none; }
+  .js .rv, .js .rv *{ opacity:1 !important; transform:none !important; filter:none !important; }
+  .js .fig.rv .lp{ stroke-dashoffset:0 !important; }
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<div class="nav" id="nav">
+  <div class="nav-in">
+    <div class="nav-t" id="navT">如何在一天之内彻底改变你的人生</div>
+    <button id="menuB" aria-expanded="false" aria-controls="sheet">目录</button>
+  </div>
+</div>
+<nav class="sheet" id="sheet" aria-label="章节目录">
+  <ol>
+    <li><a href="#s1"><span>01</span>你还不是会在那里的那个人</a></li>
+    <li><a href="#s2"><span>02</span>你并不想去那里</a></li>
+    <li><a href="#s3"><span>03</span>你害怕到那里</a></li>
+    <li><a href="#s4"><span>04</span>你想要的人生在某个心智层级</a></li>
+    <li><a href="#s5"><span>05</span>智力，是得到你想要之物的能力</a></li>
+    <li><a href="#s6"><span>06</span>如何在一天之内开启新人生</a></li>
+    <li><a href="#s7"><span>07</span>把人生变成一场电子游戏</a></li>
+  </ol>
+  <div class="prefs">
+    <span class="lab">字号</span><button id="fsm" aria-label="缩小字号">A−</button><button id="fsp" aria-label="放大字号">A+</button>
+    <button id="thm">深色 / 浅色</button>
+    <span class="gap"></span>
+    <button id="top">回到顶部</button>
+  </div>
+</nav>
+
+<section class="intro" id="intro">
+  <div class="pin">
+    <div class="aura" id="aura" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="hero-t" id="heroT">
+        <p class="kicker">Dan Koe · 中文全译</p>
+        <h1>如何在<span class="grad">一天之内</span><br>彻底改变你的人生</h1>
+      </div>
+    </div>
+    <p class="state" id="state">改不了，往往不是因为不够自律，而是<span class="hot">身份和目标根本没变</span>。</p>
+    <div class="cue" id="cue" aria-hidden="true">向下滚动<i></i></div>
+  </div>
+</section>
+
+<section class="contents" aria-label="目录">
+  <h2 class="rv">七个观点。<br>一天的方案。</h2>
+  <p class="sub rv">关于行为改变、心理学和效率。约 23 分钟读完。</p>
+  <ol>
+    <li class="rv"><a href="#s1"><span class="n">01</span><span class="t">你还不是会在那里的那个人</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s2"><span class="n">02</span><span class="t">你并不想去那里</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s3"><span class="n">03</span><span class="t">你害怕到那里</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s4"><span class="n">04</span><span class="t">你想要的人生在某个心智层级</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s5"><span class="n">05</span><span class="t">智力，是得到你想要之物的能力</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s6"><span class="n">06</span><span class="t">如何在一天之内开启新人生</span><span class="ar">›</span></a></li>
+    <li class="rv"><a href="#s7"><span class="n">07</span><span class="t">把人生变成一场电子游戏</span><span class="ar">›</span></a></li>
+  </ol>
+  <div class="cta rv"><a href="#s1">开始阅读 ›</a><a href="#s6">直接看方案 ›</a></div>
+</section>
+
+<main id="art">
+<p>如果你跟我差不多，你大概也觉得新年决心很蠢。</p>
+<p>因为大多数人改变人生的方式完全错了。他们立新年决心，是因为别人都在立（我们从地位游戏里造出一种肤浅的意义），但这些决心并不满足真正改变的条件。真正的改变，远比说服自己“今年要更自律、更高效”深得多。</p>
+<p>如果你就是这样的人，我不是来贬低你的（我写东西往往有点狠）。我放弃过的目标是我实现过的十倍，我觉得大多数人也应该如此。但人们试图改变人生、几乎每次都彻底失败，这一点依然成立。</p>
+<p>不过，尽管我觉得新年决心很蠢，反思一下你讨厌的生活总是明智的，这样你才能把自己推向好得多的东西，这正是我们接下来要谈的。</p>
+<p>所以，不管你是想创业、改造身体，还是冒险走向更有意义的人生，而且不在两周后放弃，我都想分享 7 个关于行为改变、心理学和效率的观点。你多半没听过，它们能帮你在 2026 年做到这些。</p>
+<p>这会很全面。</p>
+<p>这不是那种读完就忘的文章。</p>
+<p>这是你会想收藏、做笔记、专门留出时间思考的东西。</p>
+<p>文末的方案（深挖你的内心，找出你真正想要的人生）大约需要整整一天来完成，效果却会持续得久得多。</p>
+<p>我们开始吧。</p>
+<header class="ch" id="s1" data-short="你还不是那个人"><p class="eyebrow">第一章<span>01 / 07</span></p><h2>你没到达想去的地方，是因为你还不是会在那里的那个人</h2></header>
+<p>说到设定大目标，人们往往只关注成功的两个必要条件中的一个：</p>
+<ul><li>改变你的行动，朝目标推进（最不重要，属于第二层）</li><li>改变你是谁，让行为自然跟上（最重要，属于第一层）</li></ul>
+<p>大多数人定一个表面的目标，头几周给自己打鸡血保持自律，然后没怎么挣扎就回到老样子，因为他们想在一个正在腐烂的地基上建造美好人生。</p>
+<p>如果这听着不太好懂，我们举个例子。</p>
+<p>想一个成功的人。可以是身材很棒的健美运动员，身价几亿的创始人或 CEO，或者一个能跟一群人聊得火热、脑子里没有一丝焦虑的有魅力的家伙。</p>
+<p>你觉得健美运动员要“咬牙硬撑”才能吃得健康吗？CEO 要逼自己才能到场、带领团队吗？表面上看也许是这样，但真相是，<em>他们无法想象自己用别的方式生活</em>。健美运动员要咬牙硬撑的，是吃得<strong>不</strong>健康。CEO 要逼着自己在闹钟响后继续赖床，而且他们讨厌其中每一秒（这里有细微差别，先陪我想一下）。</p>
+<p>在有些人看来，我自己的生活方式有点极端、有点自律。对我来说这很自然，我这么说也不是要拿它跟别的生活方式比。我只是喜欢这样生活。我妈叫我休息一下、出去玩玩的时候……我会忍住不跟她说：“如果我不开心，我干嘛要做我在做的事？”</p>
+<p>下面这句话听起来可能很简单，但懂的人少得令人费解。</p>
+<p>如果你想要人生中某个特定的结果，你必须在达到它之前很久，就拥有能产生这个结果的<em>生活方式</em>。</p>
+<p>如果有人说他想减 30 磅，我常常不信。不是因为我觉得他做不到，而是因为太多次，同一个人会说：“真等不及减完肥，好重新开始享受生活。”很抱歉告诉你，如果你不把让你减掉体重的那种生活方式终身保持下去，不找到一个<em>引力更大的理由</em>，大过把你拴在旧习惯上的那个理由，你就会直接回到原点，然后只能不开心地承认，你浪费了那项再也拿不回来的资源：时间。</p>
+<p>当你真正改变了自己，所有不能推动你接近目标的习惯都会变得令人厌恶，因为你深刻地意识到那些行为会累积成什么样的人生。你之所以接受现在的标准，是因为你没有完全意识到它们是什么、会通向哪里。我们会讨论怎么把这一点挖出来，但需要一步步铺垫。</p>
+<p>你说你想改变。你说你想“实现财务自由”“变得健康”，但你的行动却显示出别的东西，这是有原因的。而且原因比你想的深得多。</p>
+<header class="ch" id="s2" data-short="你并不想去"><p class="eyebrow">第二章<span>02 / 07</span></p><h2>你没到达想去的地方，是因为你并不<em>想</em>去那里</h2></header>
+<blockquote><p>只相信行动。生活发生在事件的层面，而不是言语的层面。相信行动。</p><cite>阿尔弗雷德·阿德勒（Alfred Adler）</cite></blockquote>
+<p>如果你想改变自己是谁，就必须理解<em>心智是如何运作的</em>，这样才能开始给它重新编程。</p>
+<p>理解心智的第一步，是明白所有行为都是目标导向的，也就是目的论的（teleological）。仔细想想，这有点显而易见，但当我们深挖下去，大多数人就不想听了。</p>
+<p>你向前迈一步，是因为你想到达某个地方。</p>
+<p>你挠鼻子，是因为你想让痒消失。</p>
+<p>这些很明显，但大多数时候，你的目标是无意识的。举个简单的例子，你可能没意识到，大白天坐在沙发上时，你是在把时间耗到下一件要做的事之前。</p>
+<p>在更无意识、更复杂的层面上，你会追求伤害自己的目标，却用一种社会可以接受、不让你看起来像个失败者的方式为自己辩护。</p>
+<p>比如，如果你停不下来地拖延工作，你可能会用“缺乏自律”来解释，但实际上，你和往常一样在试图实现一个目标。在这里，那个目标可能是<em>保护自己，免受完成并分享作品之后随之而来的评判</em>。</p>
+<p>如果你说想辞掉没前途的工作，却没有任何真正的理由就一直留着，你可能会开始觉得自己不够有勇气，或者从来就不是“敢冒险的人”。但真相是，你在追求安全、可预测，以及一个借口：在你生活中那些把没前途的工作当成成功标志的人眼里，你不必看起来像个失败者。</p>
+<p>这里的教训是：真正的改变需要改变你的目标。</p>
+<p>我不是说去<em>设定</em>某个表面目标，<em>因为这个行为本身就在服务于一个其实正在伤害你的无意识目标</em>。效率圈已经把这个讲烂了。我说的是改变你的<em>视角</em>。因为目标就是这个东西。目标是对未来的一种投射，它是一面感知的透镜，让你注意到有助于实现这个目标的信息、想法和资源。</p>
+<p>现在我们再挖深一点，因为如果你不理解这一点，想走出来只会更难。</p>
+<hr class="dots">
+<p>我每周发 1 到 2 封这样的信。如果不想错过，可以订阅。你还可以免费读我的书和其他信件等。</p>
+<hr class="dots">
+<header class="ch" id="s3" data-short="你害怕到那里"><p class="eyebrow">第三章<span>03 / 07</span></p><h2>你没到达想去的地方，是因为你害怕到那里</h2></header>
+<blockquote><p>重要的是要记住，你是怎么得到这个想法、它从哪里来，一点都不重要。你可能从没见过职业催眠师，你可能从没被正式催眠过。但如果你接受了一个想法，不管它来自你自己、你的老师、父母、朋友、广告还是任何其他来源，并且进一步坚信这个想法是真的，那它对你的力量，就和催眠师的话对被催眠者的力量一样。</p><cite>麦克斯韦尔·马尔茨（Maxwell Maltz）</cite></blockquote>
+<p>这就是你如何成为今天的你，以及你将如何成为明天的你。这是身份认同的解剖图：</p>
+<ol><li>你想实现一个目标</li><li>你透过这个目标的透镜感知现实</li><li>你只注意到能帮你实现目标的“重要”信息和想法（学习）</li><li>你朝目标行动，并得到你正在接近它的反馈</li><li>你重复这个行为，直到它变得自动、无意识（条件反射）</li><li>这个行为成为你认为自己是谁的一部分（“我是那种……的人”）</li><li>你捍卫自己的身份，以维持心理上的一致</li><li>你的身份塑造出新的目标，循环重新开始；如果这个身份不利于美好人生，事情很快就会变糟</li></ol>
+<p>不幸的现实是，你必须在第 6 步和第 7 步之间打破这个循环，而这个过程从你还是孩子时就开始了。</p>
+<p>你的目标是生存。</p>
+<p>你依赖父母教你如何生存。你必须顺从。而大多数人教育的方式是奖励和惩罚，所以除非你接受他们的信念和价值观，否则你会受罚。在看穿这一点之前，你其实并没有在独立思考。</p>
+<p>但你的父母一生也经历了这个过程，危险就在这里。除非他们自己打破了这个模式，否则你的父母是被工业时代文化所认可的成功观念塑造出来的。他们还带着来自他们父母、以及父母的父母的最好和最坏的条件反射。</p>
+<p>再深一层，一旦你满足了身体的生存需求（在今天的世界这相当容易，你几乎生来就安全），你就开始在概念或意识形态的层面上求生存。你也许不会拼命保护和繁衍你的身体，但你绝对会保护和繁衍你的思想。不难看到互联网上的思想战争，参战者是个人身份和群体身份。</p>
+<p>当你的身体感到威胁时，你会进入战斗或逃跑状态。</p>
+<p>当你的身份感到威胁时，同样的事情会发生。</p>
+<p>如果你高度认同某种政治意识形态（通过我们刚才谈的那个过程），当有人挑战你的信念时，你会感到受威胁。你真的能感受到压力。在情绪上，你感觉就像刚被扇了一耳光。因为大多数人不会去分析自己的情绪是否符合事实，你往往会困在回音室里，在伤害自己和他人的主张上越陷越深。</p>
+<p>如果你在一个宗教家庭长大，又没有独立思考，你会去争斗、攻击那些威胁到你在那个小泡泡里的心理安全的人。</p>
+<p>当你无意识地把自己看作律师、游戏玩家，或者其他某种不会采取行动去实现更好人生的人时，同样的事情也会发生。</p>
+<header class="ch" id="s4" data-short="心智层级"><p class="eyebrow">第四章<span>04 / 07</span></p><h2>你想要的人生，存在于某个特定的心智层级</h2></header>
+<p>心智会随时间经历可预测的阶段。</p>
+<p>你出生时，就像一块用来求生的小海绵，吸收你能吸收的任何信念（很大程度上由你的文化决定），好让自己感到安全。如果你不小心，你的心智可能会固化，让你难以过上有意义的人生。</p>
+<p>这在马斯洛需求层次、库克-格罗伊特（Cook-Greuter）的自我发展阶段、螺旋动力学（Spiral Dynamics）和整合理论（Integral Theory）等模型里已有足够多的记录，这些模型一个建立在另一个之上。不过在社会中观察到这一点也不难。</p>
+<p>我讲过这些很多次，并把它们综合成了我自己的“人类 3.0”（Human 3.0）模型，配有各种 AI 提示词，帮你找出自己的发展层级和前进路径。这里先用 80/20 的方式回顾一下自我发展的 9 个阶段（因为重复能帮你发现之前没注意到的东西，而且也有新读者在读这些信）：</p>
+<ol><li><strong>冲动期（Impulsive）</strong>：冲动和行动之间没有间隔。非黑即白的思维。<em>比如：学步的孩子生气就打人，因为感受和行为是同一回事。</em></li><li><strong>自我保护期（Self-Protective）</strong>：世界很危险，你学会照顾自己。<em>比如：孩子学会藏成绩单、在家务上撒谎、摸清大人想听什么。</em></li><li><strong>从众期（Conformist）</strong>：你就是你的群体，群体的规则感觉就是现实本身。<em>比如：有人真心无法理解，怎么会有人投票跟自己家里或自己的群体不一样。</em></li><li><strong>自我觉察期（Self-Aware）</strong>：你注意到自己有一个与外在不相符的内在世界。<em>比如：坐在教堂里，意识到自己不确定是否相信周围所有人似乎都相信的东西，但还不知道拿这种感觉怎么办。</em></li><li><strong>尽责期（Conscientious）</strong>：你建立起自己的一套原则，并让自己对它负责。<em>比如：经过认真研究后离开家里的宗教，采纳一种你能为之辩护的个人哲学；或者制定一个有清晰里程碑的职业规划，因为你相信正确的努力会带来正确的结果。</em></li><li><strong>个人主义期（Individualist）</strong>：你看到自己的原则是被环境塑造的，开始把它们握得更松。<em>比如：意识到你的政治观点更多与你在哪里长大有关，而不是客观真理；或者发现你那些雄心勃勃的职业目标，其实是为了赢得父亲的认可。</em></li><li><strong>战略家期（Strategist）</strong>：你在系统中做事，同时清楚自己也身在其中。<em>比如：领导一个组织，同时主动质疑自己的盲点；或者参与政治，同时知道自己的视角是片面的，受到自己无法完全看清的偏见影响。</em></li><li><strong>建构觉察期（Construct-Aware）</strong>：你把所有框架，包括你的身份，都看作有用的虚构。<em>比如：以隐喻而非字面的方式看待你的精神信仰，明白地图不等于疆域；或者带着一种温和的趣味，看着自己扮演“创始人”或“思想领袖”的角色。</em></li><li><strong>合一期（Unitive）</strong>：自我与生命之间的分隔消融了。<em>比如：工作、休息和玩乐感觉是同一回事。不再有一个需要成为什么的“我”，只有回应眼前所发生之事的当下。</em></li></ol>
+<p>读这篇文章的大多数人，我猜在第 4 到第 8 阶段之间浮动，这是个很大的跨度。接近 8 的人读这篇，要么是为了学点东西，要么是用一种不具破坏性的方式打发时间。接近 4 的人是真的在寻求改变。你觉得自己注定要做更多，但还理不清一切，因为显然有很多因素在起作用。</p>
+<p>好消息是，你处于哪个阶段其实不太重要，因为穿越任何一个阶段都遵循同一个模式。</p>
+<header class="ch" id="s5" data-short="智力"><p class="eyebrow">第五章<span>05 / 07</span></p><h2>智力，是从人生中得到你想要之物的能力</h2></header>
+<blockquote><p>智力唯一真正的检验，是你能否从人生中得到你想要的东西。</p><cite>纳瓦尔·拉维坎特（Naval Ravikant）</cite></blockquote>
+<p>成功有一个公式。</p>
+<p>其中一个要素是<strong>能动性（agency）</strong>。</p>
+<p>一个要素是<strong>机会</strong>（很多人喜欢把它误认为“特权”，因为他们［缺少］其他要素。原文此处漏了一个词）。</p>
+<p>最后一个要素是<strong>智力</strong>。</p>
+<p>如果你能动性高、机会少，那你多么愿意朝目标行动都没用，因为那不是个能结出多少果实的目标。</p>
+<p>如果你有机会和能动性，但智力低，那你永远无法充分利用那个机会。</p>
+<p>首先，能动性我们之前已经讲过。至于机会，我没法叫你搬到别的地方去，但如果你看不到眼前大量的数字机会，那我不知道该跟你说什么。</p>
+<p>话虽如此，我想结合另外两个要素和这封信，聚焦于<em>智力是什么</em>。为此，我们去看控制论（cybernetics）。</p>
+<blockquote><p>控制论（cybernetics）来自希腊语 <em>kybernetikos</em>，意思是“掌舵”或“善于掌舵”。</p></blockquote>
+<p>它也被称为“得到你想要之物的艺术”。</p>
+<p>所以，如果纳瓦尔对智力的定义是从人生中得到你想要的东西，那么理解控制论能帮你更快做到这一点。</p>
+<p>控制论阐明了智能系统的特性：</p>
+<ul><li>有一个目标。</li><li>朝这个目标行动。</li><li>感知自己所在的位置。</li><li>把它和目标比较。</li><li>再根据这个反馈重新行动。</li></ul>
+<figure class="fig"><svg class="loop" viewBox="0 0 400 340" role="img" aria-label="控制论循环：目标、行动、感知、比较、再行动"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs><path d="M 241.6,59.6 A 118 118 0 0 1 292.2,96.3" class="lp" pathLength="1" marker-end="url(#ah)"/><path d="M 317.9,175.4 A 118 118 0 0 1 298.5,234.9" class="lp" pathLength="1" marker-end="url(#ah)"/><path d="M 231.3,283.8 A 118 118 0 0 1 168.7,283.8" class="lp" pathLength="1" marker-end="url(#ah)"/><path d="M 101.5,234.9 A 118 118 0 0 1 82.1,175.4" class="lp" pathLength="1" marker-end="url(#ah)"/><path d="M 107.8,96.3 A 118 118 0 0 1 158.4,59.6" class="lp" pathLength="1" marker-end="url(#ah)"/><g class="ln goal"><circle cx="200.0" cy="52.0" r="34"/><text x="200.0" y="58.0" text-anchor="middle">目标</text></g><g class="ln"><circle cx="312.2" cy="133.5" r="34"/><text x="312.2" y="139.5" text-anchor="middle">行动</text></g><g class="ln"><circle cx="269.4" cy="265.5" r="34"/><text x="269.4" y="271.5" text-anchor="middle">感知</text></g><g class="ln"><circle cx="130.6" cy="265.5" r="34"/><text x="130.6" y="271.5" text-anchor="middle">比较</text></g><g class="ln"><circle cx="87.8" cy="133.5" r="34"/><text x="87.8" y="139.5" text-anchor="middle">再行动</text></g><text x="200" y="176" text-anchor="middle" class="lc">反馈</text></svg><figcaption>控制论：有目标、行动、感知位置、与目标比较，再根据反馈行动</figcaption></figure>
+<p><em>你可以根据一个系统迭代、坚持试错的能力来判断它的智力。</em></p>
+<p>一艘被风吹离航线的船，修正方向驶向目的地。一个恒温器感知到温度变化后开启。胰腺在血糖飙升后分泌胰岛素。</p>
+<p>这和从人生中得到你想要的东西有什么关系？</p>
+<p>关系全在这里。</p>
+<p>行动、感知、比较，并从元视角理解这个系统，是高智力的根本（按我们这里用的定义）。</p>
+<p>高智力是迭代、坚持、理解全局的能力。<strong>低智力的标志，是无法从错误中学习。</strong></p>
+<p>低智力的人会卡在问题上，而不是解决它们。他们撞到障碍就放弃。就像一个作家没能积累起读者就放弃了，因为他缺乏尝试新东西、做实验、摸索出适合自己的流程的能力（认为不存在一个你能建立起来的有效流程，这一点可以被证明是错的，不管你有什么限制性信念，所以这才叫低智力）。</p>
+<p>高智力是意识到，在足够长的时间尺度上，任何问题都能解决。现实是，你能实现任何你下定决心要实现的目标。</p>
+<p>智力是意识到<em>确实存在</em>一系列选择，能让你实现你想要的目标。你明白想法是分层级的，没法一步从莎草纸跳到 Google 文档。即使那个目标现在不可能实现，也只是因为你还没有实现它所需的资源，而这些资源可能会在接下来几年被发明出来。</p>
+<p>我说“目标”时，正如我会不断重复的，我不是从典型的自我提升角度在讲，尽管有时那个角度也有用。</p>
+<p>我是从<em>目的论</em>（teleology）或希腊人所说的<em>宇宙秩序</em>（kosmos）的角度在讲：万物都服务于一个<em>目的</em>，万物都是一个更大整体的一部分。</p>
+<p>目标决定你如何看待世界。</p>
+<p>目标决定你把什么视为“成功”或“失败”。</p>
+<p>你可以试着“享受过程”，但如果你追求的是错误的目标，你不会享受它。</p>
+<p>你的心智是现实的操作系统。</p>
+<p>这个系统由目标构成。</p>
+<p>对大多数人来说，这些目标是别人分配给他们的，像一行行代码一样写进心里。</p>
+<p><em>上学。找工作。被冒犯。扮演受害者。65 岁退休。</em></p>
+<p>一条已知的、行不通的路。</p>
+<p>要变得更有智慧，你必须：</p>
+<ul><li>拒绝已知的路</li><li>潜入未知</li><li>设定新的、更高的目标来拓展你的心智</li><li>拥抱混乱，给成长留出空间</li><li>研究自然的普遍原理</li><li>成为一个有深度的通才</li></ul>
+<p>我知道这可能不是传统意义上的智力定义，但这一系列步骤会让你的大脑形成数量惊人的连接，造就我们眼中的聪明人。再配上能动性，你就赢了。</p>
+<p>这正好把我们引入下一节。</p>
+<header class="ch" id="s6" data-short="一天的方案"><p class="eyebrow">第六章<span>06 / 07</span></p><h2>如何（在一天之内）开启一段全新的人生</h2></header>
+<blockquote><p>我人生中最好的时期，总是出现在我对自己毫无进展彻底受够了之后。</p></blockquote>
+<p>你怎么深挖自己的内心？</p>
+<p>你怎么觉察到自己的条件反射？</p>
+<p>你怎么获得能改变人生轨迹的深刻洞见和真相？</p>
+<p>通过简单、但往往痛苦的<em>提问</em>。</p>
+<p>这件事极少有人做，从他们说话、对某个话题发表看法的方式就能看出来。提问就是思考，而很少有人思考。</p>
+<p>我想给你一套完整的方案，你每年都可以用它重置人生，开启一段高速进步的时期。这套方案帮你问出正确的问题。</p>
+<p>这些问题从宏观到微观：你想到达哪里，你需要做什么才能到达那里，以及你可以立刻做什么，开始朝那个现实推进。</p>
+<p>这需要一整天来完成，所以我建议你严格按方案来。你需要一支笔、一张纸，和一颗开放的心。</p>
+<p>我观察那些成功翻转身份的人，发现翻转往往在张力积累之后很快发生。具体来说，我注意到人们通常经历 3 个阶段：</p>
+<ul><li><strong>失调</strong>：他们觉得自己不属于现在的生活，对自己毫无进展受够到了一定程度。</li><li><strong>不确定</strong>：他们不知道接下来是什么，于是要么去尝试，要么迷失、感觉更糟。</li><li><strong>发现</strong>：他们发现自己想追求什么，然后在 6 个月里取得 6 年的进步。</li></ul>
+<p>所以，这套方案的目标，是帮你到达失调的那个点，穿过不确定，发现你真正想实现的是什么，清晰到压倒一切，让干扰再也没有分量。</p>
+<p>这套方案设计成一天之内完成。早上，你做一次心理挖掘，找出自己隐藏的动机。白天，你用一些打断提醒自己，脱离自动驾驶，思考自己的人生。晚上，你把洞见综合成一个明天开始前进的方向。</p>
+<p>我无法保证这对每个人都有效，因为我无法保证每个读到这里的人都正处在自己故事里合适的那一章，让这些观点产生冲击。你不能把高潮放在书的开头，还指望它精彩。</p>
+<h3 class="part dawn"><span class="kick">第一部分</span>早上：心理挖掘（愿景与反愿景）</h3>
+<p>首先，我们要为你的心智创造一个新的框架，也就是新的感知透镜，让它从这里出发运作。</p>
+<p>这就像造一个新壳，离开旧壳，然后随时间慢慢长进去。一开始它不会合身。这是好事。</p>
+<p>留出 15 到 30 分钟（一个 YouTube 视频的长度……你做得到）来思考并回答这些问题。不要把这份思考外包给 AI。我希望你突破心智上的那个限速器。如果没法立刻回答，就之后再回来答。</p>
+<ol><li>你已经学会与之共处的那种沉闷而持续的不满是什么？不是深层的痛苦，而是你已经学会忍受的东西。（如果你不恨它，你就会忍受它）</li><li>你反复抱怨却从没真正改变的是什么？写下过去一年你说得最多的三个抱怨。</li><li>对每个抱怨：一个只看你的行为（而不是你的话）的人，会得出你真正想要的是什么？</li><li>关于你现在的生活，哪个真相是你无法向一个你深深尊敬的人承认的？</li></ol>
+<p>这些问题是为了让你觉察到当前生活中的痛苦。现在，我们要把它们变成我所说的“反愿景”（anti-vision），也就是对你不想过的那种人生的残酷认知。这样，你就能利用这股负面能量，把努力瞄准积极的方向，从内在动机出发去行动。</p>
+<ol start="5"><li>如果接下来五年什么都不变，描述一个普通的星期二。你在哪里醒来？身体感觉如何？脑子里想的第一件事是什么？身边有谁？早上 9 点到下午 6 点你在做什么？晚上 10 点你感觉如何？</li><li>现在把时间换成十年再做一遍。你错过了什么？哪些机会关上了门？谁放弃了你？你不在场时，人们怎么说你？</li><li>你走到了生命尽头。你过的是安全的那个版本，从未打破这个模式。代价是什么？你从未允许自己去感受、尝试或成为什么？</li><li>你生活中谁已经在过你刚才描述的那种未来？某个在同一条轨迹上领先你五年、十年、二十年的人？想到自己会变成他们，你有什么感受？</li><li>要真正改变，你必须放弃哪个身份？（“我是那种……的人”）不再是那个人，会让你在社交上付出什么代价？</li><li>你没有改变的最丢人的理由是什么？那个让你听起来软弱、害怕或懒惰，而不是合情合理的理由？</li><li>如果你现在的行为是一种自我保护，你到底在保护什么？这种保护又让你付出了什么代价？</li></ol>
+<p>如果你如实回答了这些问题，而且你正处在人生中合适的那一章，你会对自己现在的生活方式感到深深的不安，甚至厌恶。现在，我们要把这股能量导向积极的方向。我们需要创造一个最小可行愿景，因为你的愿景就像一个产品：一开始并不清晰，但随着时间和经验，它会越来越强、越来越有力。</p>
+<ol start="12"><li>暂时忘掉现实。如果你打个响指就能在三年后过上另一种人生，不是现实可行的那种，而是你真正<em>想要</em>的那种，一个普通的星期二是什么样子？细节程度和第 5 题一样。</li><li>你得相信自己是什么样的人，那种人生才会感觉自然而不是勉强？写下身份宣言：“我是那种……的人”</li><li>如果你已经是那个人，这周你会做的一件事是什么？</li></ol>
+<p>明天早上第一件事，把这些全部答完。</p>
+<h3 class="part noon"><span class="kick">第二部分</span>白天：打断自动驾驶（打破无意识模式）</h3>
+<p>这些日记练习挺可爱的，但我们要的是真正的改变。</p>
+<p>坦白说，如果你不打破那些让你一成不变的无意识模式，改变就不会发生。</p>
+<p>白天，我希望你反复思考你在第一部分写下的一切。除此之外，我不希望你忘了去思考。请认真对待这件事。用余生一直做同样的事，你是不会改变的。你需要有意识地强行打破模式。</p>
+<p>现在就花点时间，在手机里设好提醒或日历事件。把问题写进提醒或事件里，这样你能立刻开始思考。</p>
+<p>时间越随机、越不和你的日程冲突，越好。</p>
+<ul><li><strong><span class="nw">上午 11:00</span></strong>：我现在做的事，是在逃避什么？</li><li><strong><span class="nw">下午 1:30</span></strong>：如果有人把过去两小时拍下来，他们会得出我想从人生中得到什么？</li><li><strong><span class="nw">下午 3:15</span></strong>：我是在走向我讨厌的人生，还是我想要的人生？</li><li><strong><span class="nw">下午 5:00</span></strong>：我在假装不重要的、最重要的事是什么？</li><li><strong><span class="nw">晚上 7:30</span></strong>：我今天做的哪些事，是出于保护身份，而不是真正的渴望？（提示：你做的大多数事都是）</li><li><strong><span class="nw">晚上 9:00</span></strong>：今天什么时候我感觉最有活力？什么时候感觉最像行尸走肉？</li></ul>
+<p>再添一把火，把下面这些问题安排在你通勤、散步或躺着的时候：</p>
+<ul><li>如果我不再需要别人把我看作［你在第 10 题写下的身份］，会有什么改变？（原文写的是第 10 题，按上面的编号应是第 9 题写下的身份）</li><li>在我人生的哪些方面，我在用活力换安全？</li><li>明天我就能做到的、我想成为的那个人的最小版本是什么样？</li></ul>
+<h3 class="part dusk"><span class="kick">第三部分</span>晚上：综合洞见（进入一段进步期）</h3>
+<p>如果你走完了这个过程，要是连<em>一个</em>能改变人生方向的深刻洞见都没有，我会很意外。现在，我们要把这些洞见明确下来，融入我们是谁，并据此行动，开始巩固迈向新心智层级的旅程。</p>
+<ol start="15"><li>经过今天，关于你为什么一直停滞不前，哪一点感觉最真实？</li><li>真正的敌人是什么？清楚地给它命名。不是环境，不是别人，而是一直在主导一切的那个内在模式或信念。</li><li>写一句话，概括你拒绝让自己的人生变成什么样。这是浓缩后的反愿景。读到它时，你应该有所触动。</li><li>写一句话，概括你正在朝什么构建，同时知道它会演变。这是你的愿景 MVP（最小可行版本）。</li></ol>
+<p>最后，我们需要制定目标。</p>
+<p>再说一次，这些不是为了“达成”而设定的目标，因为目标只是投射。它们不可靠，会让你感觉被绑在一件注定会变的事情上。相反，把目标当作一种视角，一面可以替换的透镜，让你进入正确的心态，去做那些能带你远离你不想要的人生的行动。别担心什么终点线，因为我们会发现，它并不存在。乐趣在进步之中。</p>
+<ul><li><strong>一年透镜</strong>：一年后什么必须成真，你才知道自己已经打破了旧模式？一件具体的事。</li><li><strong>一个月透镜</strong>：一个月后什么必须成真，一年透镜才仍然可能实现？</li><li><strong>每日透镜</strong>：明天你可以在日程里划出时间块去做的 2 到 3 件事是什么？是那个你正在成为的人自然就会做的事。</li></ul>
+<p>内容不少。</p>
+<p>希望对你有帮助。</p>
+<p>但我们还有最后一块，把一切锁定。</p>
+<p>跟着我。</p>
+<header class="ch" id="s7" data-short="人生游戏"><p class="eyebrow">第七章<span>07 / 07</span></p><h2>把你的人生变成一场电子游戏</h2></header>
+<blockquote><p>内在体验的最佳状态，是意识中有秩序的状态。当心理能量（也就是注意力）投入到现实的目标中，并且技能与行动的机会相匹配时，这种状态就会出现。追求目标会让觉知变得有序，因为人必须把注意力集中在手头的任务上，暂时忘掉其他一切。</p><cite>米哈里·契克森米哈赖（Mihaly Csikszentmihalyi）</cite></blockquote>
+<p>现在你已经拥有了通向美好人生的所有组成部分。</p>
+<p>接下来，把你所有的洞见整理成一个连贯的计划可能会有帮助。拿出一页新纸，写下这 6 个组成部分：</p>
+<ul><li><strong>反愿景</strong>：什么是我生活中的祸根，或者我再也不想经历的那种人生？</li><li><strong>愿景</strong>：我认为自己想要、并且可以在朝它努力的过程中不断完善的理想人生是什么？</li><li><strong>1 年目标</strong>：1 年后我的生活会是什么样，那是否离我想要的人生更近？</li><li><strong>1 个月项目</strong>：我需要学什么？需要掌握什么技能？我能做出什么，让我离一年目标更近？</li><li><strong>每日杠杆</strong>：哪些是优先的、真正能推动进展的任务，让我的项目更接近完成？</li><li><strong>约束</strong>：为了从零开始实现我的愿景，我不愿意牺牲什么？</li></ul>
+<p>为什么这如此有力？</p>
+<p>因为这些组成部分实实在在地创造了你自己的小世界。如果在人生的这个阶段，你注定要追求这一层层的目标，你会别无选择，只能着迷。你会感受到被某种更大的东西牵引。你不会再把其他任何东西当作选项。</p>
+<p>你把人生变成了一场电子游戏。</p>
+<p>因为游戏是着迷、乐趣和心流的代名词。它们具备一切带来专注与清晰的要素，所以如果我们反向拆解出这些要素是什么，就能活得更有乐趣、干扰更少、更成功。</p>
+<figure class="bento" aria-label="把人生变成游戏：六个组成部分">
+<div class="tile t1"><span class="g-k">愿景</span><b>获胜</b><span class="g-d">你想要的那种人生</span></div>
+<div class="tile t2"><span class="g-k">反愿景</span><b>赌注</b><span class="g-d">输了或放弃会怎样</span></div>
+<div class="tile t3"><span class="g-k">1 年目标</span><b>主线任务</b><span class="g-d">人生唯一的优先事项</span></div>
+<div class="tile t4"><span class="g-k">1 个月项目</span><b>Boss 战</b><span class="g-d">拿经验值、拿战利品</span></div>
+<div class="tile t5"><span class="g-k">每日杠杆</span><b>日常任务</b><span class="g-d">每天解锁新机会的流程</span></div>
+<div class="tile t6"><span class="g-k">约束</span><b>规则</b><span class="g-d">激发创造力的限制</span></div>
+</figure>
+<p>你的愿景是你如何<strong>获胜</strong>。至少在游戏进化之前是这样。</p>
+<p>你的反愿景是你的<strong>赌注</strong>：如果你输了或放弃了会发生什么。</p>
+<p>你的 1 年目标是<strong>主线任务</strong>。这是你人生唯一的优先事项。</p>
+<p>你的 1 个月项目是<strong>Boss 战</strong>。你通过它获得经验值、拿到战利品。</p>
+<p>你的每日杠杆是<strong>日常任务</strong>：解锁新机会的每日流程。</p>
+<p>你的约束是<strong>规则</strong>：激发创造力的限制。</p>
+<p>所有这些就像一组同心圆，像一个力场，守护你的心智不受干扰和各种闪亮新诱惑的影响。</p>
+<p>这个游戏你玩得越多，这股力量就越强，很快它就会成为你是谁，而你也不会想用别的方式生活。</p>
+<p class="sign">——Dan</p>
+<p class="end">全文完</p>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <p>原文：Dan Koe《How to fix your entire life in 1 day》，2026 年 1 月 12 日发于 X。<a href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">查看英文原文 ›</a></p>
+    <p>中文译文供个人阅读收藏。原文的两张示意图没有收录，页面里的循环图和游戏卡片是按文字重画的。方括号［］里是译注。</p>
+  </div>
+</footer>
+
+<div class="resume" id="resume" role="status">
+  <span>上次读到 <b id="rpct">0%</b></span>
+  <button class="go" id="rgo">接着读</button>
+  <button class="x" id="rx" aria-label="关闭">✕</button>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, art=document.getElementById('art'), bar=document.getElementById('bar');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v){ return v<0?0:v>1?1:v; }
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function go(y){ window.scrollTo({top:y, behavior: reduce?'auto':'smooth'}); }
+
+  /* wrap each character so it can light up while scrolling */
+  function wrap(el, hotCls){
+    var out=[], walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes=[], n;
+    while((n=walker.nextNode())){ if(!(n.parentNode.closest && n.parentNode.closest('cite'))) nodes.push(n); }
+    nodes.forEach(function(t){
+      var frag=document.createDocumentFragment(), hot=t.parentNode.classList && t.parentNode.classList.contains('hot');
+      Array.from(t.nodeValue).forEach(function(ch){
+        var s=document.createElement('span'); s.className='c'+(hot?' hot':''); s.textContent=ch; frag.appendChild(s); out.push(s);
+      });
+      t.parentNode.replaceChild(frag,t);
+    });
+    return out;
+  }
+  function light(list, f){
+    var k=Math.round(f*list.length);
+    for(var i=0;i<list.length;i++){ var on=i<k; if(list[i]._on!==on){ list[i]._on=on; list[i].classList.toggle('on',on); } }
+  }
+  var stateC=wrap(document.getElementById('state'));
+  var quotes=Array.prototype.map.call(document.querySelectorAll('main blockquote'),function(q){ return {el:q, cs:wrap(q)}; });
+
+  /* nav + menu */
+  var nav=document.getElementById('nav'), sheet=document.getElementById('sheet'), menuB=document.getElementById('menuB'), navT=document.getElementById('navT');
+  function closeSheet(){ sheet.classList.remove('open'); menuB.setAttribute('aria-expanded','false'); }
+  menuB.onclick=function(){ var o=sheet.classList.toggle('open'); menuB.setAttribute('aria-expanded',o?'true':'false'); };
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var el=document.querySelector(a.getAttribute('href')); if(!el) return;
+      e.preventDefault(); closeSheet(); go(el.getBoundingClientRect().top+scrollY-60);
+    });
+  });
+
+  /* reveal */
+  Array.prototype.forEach.call(art.children,function(el){ if(!el.classList.contains('end')) el.classList.add('rv'); });
+  document.querySelectorAll('main ol.rv, main ul.rv, .bento').forEach(function(l){
+    Array.prototype.forEach.call(l.children,function(li,i){ li.style.transitionDelay=Math.min(i*90,720)+'ms'; });
+  });
+  document.querySelectorAll('.contents li.rv').forEach(function(li,i){ li.style.transitionDelay=(i*60)+'ms'; });
+  var rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -10% 0px', threshold:0.05});
+    rvs.forEach(function(el){ io.observe(el); });
+  } else { rvs.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* settings */
+  function fs(){ return parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||17; }
+  function setFs(v){ v=Math.max(14,Math.min(24,v)); root.style.setProperty('--fs',v+'px'); store('dk-fs',v); }
+  document.getElementById('fsm').onclick=function(){ setFs(fs()-1); };
+  document.getElementById('fsp').onclick=function(){ setFs(fs()+1); };
+  document.getElementById('thm').onclick=function(){ var t=root.getAttribute('data-theme')==='dark'?'light':'dark'; root.setAttribute('data-theme',t); store('dk-theme',t); };
+  document.getElementById('top').onclick=function(){ closeSheet(); go(0); };
+
+  /* scroll-driven scene */
+  var intro=document.getElementById('intro'), heroT=document.getElementById('heroT'), state=document.getElementById('state'),
+      cue=document.getElementById('cue'), aura=document.getElementById('aura');
+  var chs=document.querySelectorAll('main .ch'), links=sheet.querySelectorAll('a');
+  var lastY=scrollY, lastSave=0, ticking=false;
+  function frac(){ var a=art.getBoundingClientRect(), h=art.offsetHeight-innerHeight; return clamp((-a.top)/(h>0?h:1)); }
+  function update(){
+    ticking=false;
+    var y=scrollY, vh=innerHeight;
+    if(reduce){ light(stateC,1); quotes.forEach(function(q){ light(q.cs,1); }); }
+    else{
+      var r=intro.getBoundingClientRect(), p=clamp(-r.top/(intro.offsetHeight-vh));
+      var k=clamp(p/0.3);
+      heroT.style.transform='translateY('+(-k*70)+'px) scale('+(1-k*0.14)+')';
+      heroT.style.opacity=String(1-k); heroT.style.filter=k>0.01?'blur('+(k*14).toFixed(1)+'px)':'none';
+      aura.style.transform='scale('+(1+p*0.6)+')'; aura.style.opacity=String(1-p*0.7);
+      cue.style.opacity=String(1-clamp(p/0.05));
+      var k2=clamp((p-0.22)/0.16);
+      state.style.opacity=String(k2); state.style.transform='translateY(calc(-50% + '+((1-k2)*50)+'px))';
+      light(stateC, clamp((p-0.34)/0.5));
+      quotes.forEach(function(q){
+        var b=q.el.getBoundingClientRect();
+        if(b.bottom<-50 || b.top>vh+50) { if(b.bottom<0) light(q.cs,1); return; }
+        light(q.cs, clamp((vh*0.88-b.top)/(vh*0.88-vh*0.35+b.height*0.6)));
+      });
+    }
+    bar.style.transform='scaleX('+frac()+')';
+    var past=y>intro.offsetHeight-80; nav.classList.toggle('show',past);
+    if(!past) closeSheet();
+    if(!sheet.classList.contains('open')){ if(y>lastY+8) nav.classList.add('tuck'); else if(y<lastY-8) nav.classList.remove('tuck'); }
+    if(Math.abs(y-lastY)>8) lastY=y;
+    var cur=-1; chs.forEach(function(c,i){ if(c.getBoundingClientRect().top<120) cur=i; });
+    navT.innerHTML = cur<0 ? '如何在一天之内彻底改变你的人生' : '<span>'+('0'+(cur+1))+'</span>'+chs[cur].getAttribute('data-short');
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+    var now=Date.now(); if(now-lastSave>800){ lastSave=now; store('dk-pos',frac().toFixed(4)); }
+  }
+  addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  addEventListener('resize',update); update();
+
+  /* resume where you left off */
+  var saved=parseFloat(load('dk-pos')||'0'), rs=document.getElementById('resume');
+  if(saved>0.03 && saved<0.97 && scrollY<50){
+    document.getElementById('rpct').textContent=Math.round(saved*100)+'%';
+    setTimeout(function(){ rs.classList.add('show'); },1800);
+    document.getElementById('rgo').onclick=function(){ rs.classList.remove('show'); go(art.getBoundingClientRect().top+scrollY+saved*(art.offsetHeight-innerHeight)); };
+    document.getElementById('rx').onclick=function(){ rs.classList.remove('show'); };
+    addEventListener('scroll',function h(){ if(scrollY>300){ rs.classList.remove('show'); removeEventListener('scroll',h); } },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
